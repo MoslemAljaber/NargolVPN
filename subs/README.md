@@ -1,17 +1,17 @@
 # Subscription mirrors
 
-Updated: 2026-11-29T14:47:16.000Z
+Updated: 2026-11-29T15:47:08.000Z
 
-- all (193 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all
+- all (200 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all
 - all1 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all1
 - all2 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all2
 - all3 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all3
-- all4 (43 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all4
-- global (193 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global
+- all4 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all4
+- global (200 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global
 - global1 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global1
 - global2 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global2
 - global3 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global3
-- global4 (43 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global4
+- global4 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/global4
 - ir (120 configs): https://vpnbot.iamstarboy83.workers.dev/sub/ir
 - ir1 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/ir1
 - ir2 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/ir2
