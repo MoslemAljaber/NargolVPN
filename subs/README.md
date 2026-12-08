@@ -1,6 +1,6 @@
 # Subscription mirrors
 
-Updated: 2026-12-08T17:47:13.000Z
+Updated: 2026-12-08T18:47:08.000Z
 
 - all (200 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all
 - all1 (50 configs): https://vpnbot.iamstarboy83.workers.dev/sub/all1
