@@ -88,23 +88,23 @@
   <tbody>
     <tr>
       <td>🐙 <b>GitHub Raw — جهانی</b><br>همیشه تازه، بدون تاخیر کش</td>
-      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt</code></a></td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/global.txt"><code>https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/global.txt</code></a></td>
     </tr>
     <tr>
       <td>🐙 <b>GitHub Raw — ایران</b><br>نسخهٔ مخصوص ایران روی گیت‌هاب</td>
-      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt</code></a></td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/ir.txt"><code>https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/ir.txt</code></a></td>
     </tr>
     <tr>
       <td>🐙 <b>GitHub Raw — کامل</b><br>همهٔ سرورهای زنده</td>
-      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt</code></a></td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/all.txt"><code>https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/all.txt</code></a></td>
     </tr>
     <tr>
       <td>⚡ <b>jsDelivr CDN — جهانی</b><br>پرشتاب روی اینترنت ایران (کش چندساعته)</td>
-      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt"><code>https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt</code></a></td>
+      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/global.txt"><code>https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/global.txt</code></a></td>
     </tr>
     <tr>
       <td>⚡ <b>jsDelivr CDN — ایران</b><br>آینهٔ CDN نسخهٔ ایران</td>
-      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt"><code>https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt</code></a></td>
+      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/ir.txt"><code>https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/ir.txt</code></a></td>
     </tr>
   </tbody>
 </table>
@@ -292,7 +292,7 @@
 <div dir="ltr">
 
 ```bash
-git clone https://github.com/mjpax1383/NargolVPN.git vpnbot
+git clone https://github.com/MoslemAljaber/NargolVPN.git vpnbot
 cd vpnbot
 python scripts/gen_secret.py --write
 ```

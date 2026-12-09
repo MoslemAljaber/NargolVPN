@@ -58,11 +58,11 @@ If the primary domain is throttled or blocked on your ISP, every publish also mi
 
 | Mirror | Direct Subscription URL (Base64) |
 | --- | --- |
-| 🐙 **GitHub Raw — Global**<br>Always up to date, zero CDN cache lag | [`https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt`](https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt) |
-| 🐙 **GitHub Raw — Iran**<br>Iran-oriented list on GitHub | [`https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt`](https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt) |
-| 🐙 **GitHub Raw — All**<br>Full alive pool | [`https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt`](https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt) |
-| ⚡ **jsDelivr CDN — Global**<br>Fast CDN edge inside Iran (multi-hour cache) | [`https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt`](https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt) |
-| ⚡ **jsDelivr CDN — Iran**<br>Fast CDN mirror for Iran list | [`https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt`](https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt) |
+| 🐙 **GitHub Raw — Global**<br>Always up to date, zero CDN cache lag | [`https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/global.txt`](https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/global.txt) |
+| 🐙 **GitHub Raw — Iran**<br>Iran-oriented list on GitHub | [`https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/ir.txt`](https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/ir.txt) |
+| 🐙 **GitHub Raw — All**<br>Full alive pool | [`https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/all.txt`](https://raw.githubusercontent.com/MoslemAljaber/NargolVPN/main/subs/all.txt) |
+| ⚡ **jsDelivr CDN — Global**<br>Fast CDN edge inside Iran (multi-hour cache) | [`https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/global.txt`](https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/global.txt) |
+| ⚡ **jsDelivr CDN — Iran**<br>Fast CDN mirror for Iran list | [`https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/ir.txt`](https://cdn.jsdelivr.net/gh/MoslemAljaber/NargolVPN@main/subs/ir.txt) |
 
 Live endpoints: [Web Home](https://v2ray.mjpax.qzz.io) · [`/api/info`](https://v2ray.mjpax.qzz.io/api/info) · [`/api/configs`](https://v2ray.mjpax.qzz.io/api/configs) · [`/health`](https://v2ray.mjpax.qzz.io/health) · [`subs/README.md`](subs/README.md)
 
@@ -163,7 +163,7 @@ Run your own private instance with your own brand, Telegram channel, and domain 
 ### 1. Clone & Generate Shared HMAC Secret
 
 ```bash
-git clone https://github.com/mjpax1383/NargolVPN.git vpnbot
+git clone https://github.com/MoslemAljaber/NargolVPN.git vpnbot
 cd vpnbot
 python scripts/gen_secret.py --write
 ```
