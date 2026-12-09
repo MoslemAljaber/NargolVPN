@@ -1,190 +1,479 @@
-# vpnbot — کانفیگ‌های v2ray، هر ساعت تست و منتشر می‌شوند
+<div align="center">
 
-> یک ربات رایگانِ تمام‌عیار: هر ساعت کانفیگ‌های v2ray/trojan/ss را از تلگرام و مخازن عمومی جمع می‌کند،
-> **با Xray واقعاً به اینترنت وصل می‌شود** (نه پینگ ساده)، سالم‌ها را نگه می‌دارد و در یک کانال تلگرام
-> + سه لینک ساب + یک سایت منتشر می‌کند. هزینه: صفر.
->
-> **هیچ‌چیز روی کامپیوتر شما اجرا نمی‌شود.** سیستم شما فقط برای یک‌بار `deploy` لازم است؛ بعد از آن
-> می‌توانید خاموشش کنید. تایمر، تست، ذخیره و انتشار همه سمت ابر انجام می‌شود.
+# 🌐 NargolVPN
 
-| چه‌چیزی | کجا |
-| --- | --- |
-| تایمر + ذخیره + ساب + پست تلگرام | Cloudflare Worker + D1 |
-| جمع‌آوری و تست Xray | ماشین مجازی GitHub Actions |
-| سایت | Cloudflare Pages |
-| کامپیوتر شما | فقط یک‌بار نصب — بعد از آن صفر |
+**کانفیگ‌های رایگان و تست‌شدهٔ V2Ray — جمع‌آوری، راستی‌آزمایی و انتشار خودکار هر ساعت**
+
+[![Persian](https://img.shields.io/badge/Language-Persian-0ea5e9?style=for-the-badge)](README.md)
+[![English](https://img.shields.io/badge/Language-English-334155?style=for-the-badge)](README.en.md)
+
+[![Protocols](https://img.shields.io/badge/Protocols-VLESS%20%C2%B7%20VMess%20%C2%B7%20Trojan%20%C2%B7%20SS-22c55e?style=flat-square)](#protocols)
+[![Engine](https://img.shields.io/badge/Engine-Xray--core%20Real%20Tunnel-6366f1?style=flat-square)](#features)
+[![Stack](https://img.shields.io/badge/Stack-Cloudflare%20Workers%20%2B%20D1%20%2B%20Actions-f59e0b?style=flat-square)](#architecture)
+[![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
+
+<br>
+
+[📡 لینک‌های ساب](#subs) ·
+[🪞 آینه‌های ایران](#mirrors) ·
+[✨ امکانات](#features) ·
+[📱 راهنمای اتصال](#connect) ·
+[🚀 راه‌اندازی شخصی](#deploy)
+
+</div>
 
 ---
 
-## ۱. این پروژه چه می‌کند؟
+<div dir="rtl">
 
-| مرحله | چه اتفاقی می‌افتد |
-| --- | --- |
-| **جمع‌آوری** | ۱۶ کانال عمومی تلگرام (`t.me/s/...`) + ۱۹ فید GitHub خوانده می‌شود؛ لینک‌های VLESS، VMess، Trojan و SS از هر دو حالت متن و base64 استخراج می‌شوند |
-| **تست** | هر کانفیگ در یک پروسهٔ Xray واقعی بالا می‌آید، یک درخواست HTTP از داخل تونل می‌رود و زمان پاسخ اندازه‌گیری می‌شود |
-| **امتیازدهی** | نسبت موفقیت + سرعت + سازگاری با ایران → عددی بین ۰ تا ۱ |
-| **ترکیب** | VLESS و VMess آزادند، SS حداکثر ۱۵٪ و Trojan حداکثر ۲۰٪ هر ساب؛ از هر کشور حداکثر ۸ سرور تا پرچم‌ها متنوع بمانند؛ ۷۵٪ ظرفیت تست هر ساعت هم به VLESS/VMess می‌رسد |
-| **انتشار** | ساب‌های ایران / جهانی / کامل (هر ۵۰ کانفیگ یک لینک، و هر بخش همان ترکیب کل ساب را دارد) در Cloudflare D1 + صفحهٔ گرافیکی برای مرورگر، یک پیام خلاصه در کانال، و کامیت در GitHub |
-| **نقطهٔ ایران** (اختیاری) | اگر دستگاهی داخل ایران داشتید، کانفیگ‌های سالم را از Worker می‌گیرد و دوباره تست می‌کند؛ بدون آن هم همه‌چیز کار می‌کند |
+**NargolVPN** یک سامانهٔ کاملاً خودکار و رایگان است که هر ساعت کانفیگ‌های عمومی را از **۱۶ کانال تلگرام** و **۱۹ منبع گیت‌هاب** جمع‌آوری می‌کند، هر کدام را داخل یک **هستهٔ واقعی Xray** بالا می‌آورد و سرعت و اتصال واقعی آن‌ها را می‌سنجد، سرورهای خراب را حذف می‌کند و خروجی آماده را در لینک‌های اشتراک (Subscription)، گیت‌هاب و تلگرام منتشر می‌کند.
 
-## ۲. معماری (چرا سه لایه؟)
+> 📌 **دو کاربرد در یک مخزن:** اگر فقط دنبال **لینک ساب آماده** هستید از **بخش اول** استفاده کنید؛ اگر می‌خواهید **ربات و سرور ساب شخصی** خودتان را رایگان بالا بیاورید به **بخش دوم** بروید.
 
+---
+
+<a id="subs"></a>
+
+## 📡 لینک‌های ساب زنده
+
+لینک دلخواه را مستقیم داخل اپلیکیشن VPN اضافه کنید یا در مرورگر باز کنید:
+
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>نوع ساب و کاربرد</th>
+      <th>لینک مستقیم</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🌍 <b>جهانی — کامل (پیشنهادی)</b><br>تا ۲۰۰ سرور سالم با بهترین ترکیب کشور و پروتکل</td>
+      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/global"><code>https://vpnbot.iamstarboy83.workers.dev/sub/global</code></a></td>
+    </tr>
+    <tr>
+      <td>✂️ <b>جهانی — بخش‌بندی ۵۰تایی</b><br>همان لیست بالا در ۴ بخش سبک‌تر برای گوشی‌های ضعیف‌تر (<span dir="ltr"><code>global1</code></span> تا <span dir="ltr"><code>global4</code></span>)</td>
+      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/global1"><code>https://vpnbot.iamstarboy83.workers.dev/sub/global1</code></a></td>
+    </tr>
+    <tr>
+      <td>🇮🇷 <b>مناسب داخل ایران</b><br>تا ۱۲۰ سرور با اولویت <span dir="ltr"><code>Reality / TLS / CDN</code></span> (بخش‌ها: <span dir="ltr"><code>ir1</code></span> تا <span dir="ltr"><code>ir3</code></span>)</td>
+      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/ir"><code>https://vpnbot.iamstarboy83.workers.dev/sub/ir</code></a></td>
+    </tr>
+    <tr>
+      <td>📦 <b>همهٔ سرورهای زنده</b><br>کل استخر سالم تا ۲۰۰ سرور بدون فیلتر اضافی (بخش‌ها: <span dir="ltr"><code>all1</code></span> تا <span dir="ltr"><code>all4</code></span>)</td>
+      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/all"><code>https://vpnbot.iamstarboy83.workers.dev/sub/all</code></a></td>
+    </tr>
+  </tbody>
+</table>
+
+> 💡 **یک لینک، دو رفتار هوشمند:**
+> - **در مرورگر:** با باز کردن هر لینک بالا، یک صفحهٔ گرافیکی با جستجو، فیلتر پروتکل و کشور، تاخیر زنده و کپی تکی باز می‌شود.
+> - **در کلاینت VPN:** با وارد کردن همان لینک در <span dir="ltr"><code>v2rayNG</code></span>، <span dir="ltr"><code>Hiddify</code></span>، <span dir="ltr"><code>NekoBox</code></span> یا <span dir="ltr"><code>Clash</code></span>، فایل استاندارد Base64 دریافت می‌شود.
+> - **حالت دستی:** با افزودن <span dir="ltr"><code>?format=raw</code></span>، <span dir="ltr"><code>?format=html</code></span> یا مسیر <span dir="ltr"><code>/plain</code></span> (مثلاً <span dir="ltr"><code>/sub/global/plain</code></span>) خروجی را دقیقاً انتخاب کنید.
+
+---
+
+<a id="mirrors"></a>
+
+## 🪞 آینه‌های دسترسی از ایران (بدون دامنهٔ Workers)
+
+اگر آدرس <span dir="ltr"><code>*.workers.dev</code></span> روی اینترنت شما کند یا مسدود است، از آینه‌های مستقیم گیت‌هاب یا CDN استفاده کنید:
+
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>آینه</th>
+      <th>لینک مستقیم ساب (Base64)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🐙 <b>GitHub Raw — جهانی</b><br>همیشه تازه، بدون تاخیر کش</td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/global.txt</code></a></td>
+    </tr>
+    <tr>
+      <td>🐙 <b>GitHub Raw — ایران</b><br>نسخهٔ مخصوص ایران روی گیت‌هاب</td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/ir.txt</code></a></td>
+    </tr>
+    <tr>
+      <td>🐙 <b>GitHub Raw — کامل</b><br>همهٔ سرورهای زنده</td>
+      <td dir="ltr"><a href="https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt"><code>https://raw.githubusercontent.com/mjpax1383/NargolVPN/main/subs/all.txt</code></a></td>
+    </tr>
+    <tr>
+      <td>⚡ <b>jsDelivr CDN — جهانی</b><br>پرشتاب روی اینترنت ایران (کش چندساعته)</td>
+      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt"><code>https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt</code></a></td>
+    </tr>
+    <tr>
+      <td>⚡ <b>jsDelivr CDN — ایران</b><br>آینهٔ CDN نسخهٔ ایران</td>
+      <td dir="ltr"><a href="https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt"><code>https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt</code></a></td>
+    </tr>
+  </tbody>
+</table>
+
+مسیرهای کمکی: [وضعیت کل ساب‌ها (JSON)](https://vpnbot.iamstarboy83.workers.dev/api/info) · [برترین سرورها (JSON)](https://vpnbot.iamstarboy83.workers.dev/api/configs) · [سلامت سرویس](https://vpnbot.iamstarboy83.workers.dev/health) · [فهرست آینه‌ها در مخزن](subs/README.md)
+
+---
+
+<a id="features"></a>
+
+## ✨ امکانات و روش کار
+
+### 🧪 چرا تست‌ها واقعی هستند؟
+
+بسیاری از ربات‌ها فقط پورت TCP را پینگ می‌گیرند؛ این روش سرورهای فیک یا مسدودشده را تشخیص نمی‌دهد. در این پروژه:
+
+- **تست واقعی تونل:** برای هر کانفیگ یک پروسهٔ **Xray-core** اجرا می‌شود و یک درخواست HTTP واقعی از داخل تونل عبور داده می‌شود تا هم کارکرد واقعی و هم تاخیر واقعی (Latency) ثبت شود.
+- **بازبینی مداوم سرورهای قبلی:** در هر اجرای ساعتی، اول سرورهای لیست فعلی (قدیمی‌ترین تست‌ها اول) دوباره بررسی می‌شوند و هر سروری که از کار افتاده باشد فوراً از ساب حذف می‌شود.
+- **جلوگیری از تست تکراری:** کانفیگ‌های ردشده برای ۳۶ ساعت در کش محلی <span dir="ltr"><code>seen</code></span> می‌مانند تا ظرفیت تست صرف سرورهای تازه شود.
+
+### 🧩 ترکیب هوشمند، نام‌گذاری ثابت و تنوع کشور
+
+- **🏷️ نام ثابت با پرچم کشور:** هر کانفیگ به شکل <span dir="ltr"><code>NargolVPN|4821|🇩🇪</code></span> نام‌گذاری می‌شود. عدد ۴رقمی از هش شناسهٔ سرور ساخته می‌شود؛ بنابراین با بروزرسانی‌های ساعتی عوض نمی‌شود و کلاینت شما سرورهای تکراری نمی‌سازد.
+- **⏱ سرور نمایشی آخرین آپدیت:** اولین خط هر ساب یک ورودی نمایشی به شکل <span dir="ltr"><code>NargolVPN | ⏱ 2026-12-09 12:46 UTC</code></span> است تا زمان تازه‌سازی را داخل خود اپ ببینید (این خط به شبکه وصل نمی‌شود و جزو ظرفیت سرورها حساب نمی‌شود).
+- **⚖️ کنترل سهم Shadowsocks:** چون کانال‌های عمومی پر از Shadowsocks هستند، سهم <span dir="ltr"><code>SS</code></span> حداکثر **۱۵٪** و <span dir="ltr"><code>Trojan</code></span> حداکثر **۲۰٪** نگه داشته می‌شود و **۷۵٪** سهمیهٔ تست سرورهای جدید به <span dir="ltr"><code>VLESS</code></span> و <span dir="ltr"><code>VMess</code></span> می‌رسد. الگوریتم **SWRR** پروتکل‌ها را یکنواخت در کل لیست و تک‌تک بخش‌های ۵۰تایی پخش می‌کند.
+- **🌍 تنوع کشورها:** از IP واقعی سرور کشور آن گرفته می‌شود و از هر کشور حداکثر **۸ سرور** انتخاب می‌شود تا لیست تک‌کشوره نشود.
+- **🇮🇷 منطق ساب ایران:** اگر تستر از داخل ایران (<span dir="ltr"><code>--vantage ir</code></span>) اجرا شده باشد، لیست بر اساس تست واقعی ایران چیده می‌شود؛ در غیر این صورت امتیازدهی هوشمند <span dir="ltr"><code>iran_fit</code></span> سرورهای دارای <span dir="ltr"><code>Reality / TLS</code></span>، پورت‌های CDN و انتقال <span dir="ltr"><code>WS / gRPC</code></span> را گلچین می‌کند و بالای صفحهٔ ساب هم این موضوع را شفاف نشان می‌دهد.
+
+<a id="protocols"></a>
+
+### 🛡️ پوشش پروتکل‌ها
+
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>پروتکل</th>
+      <th>وضعیت</th>
+      <th>توضیح</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="ltr"><b>VLESS</b> (TLS / Reality / WS / gRPC / XHTTP)</td>
+      <td>✅ پشتیبانی کامل</td>
+      <td>اولویت اصلی تست و انتشار</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><b>VMess</b></td>
+      <td>✅ پشتیبانی کامل</td>
+      <td>تست واقعی با Xray و اولویت بالا</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><b>Trojan</b></td>
+      <td>✅ پشتیبانی کامل</td>
+      <td>تست واقعی با سقف ۲۰٪ سهمیه</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><b>Shadowsocks</b></td>
+      <td>✅ پشتیبانی کامل</td>
+      <td>تست واقعی با سقف ۱۵٪ سهمیه</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><b>Hysteria2 / TUIC / WireGuard / MTProto</b></td>
+      <td>❌ بدون پشتیبانی</td>
+      <td>در تستر فعلی Xray پشتیبانی نمی‌شوند و هنگام پارس نادیده گرفته می‌شوند</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+<a id="connect"></a>
+
+## 📱 راهنمای سریع اتصال
+
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>سیستم‌عامل</th>
+      <th>اپلیکیشن‌های پیشنهادی</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🤖 <b>اندروید</b></td>
+      <td dir="ltr"><b>v2rayNG</b> · <b>Hiddify</b> · <b>NekoBox</b></td>
+    </tr>
+    <tr>
+      <td>🍎 <b>آیفون / آیپد (iOS)</b></td>
+      <td dir="ltr"><b>Streisand</b> · <b>V2Box</b> · <b>Shadowrocket</b></td>
+    </tr>
+    <tr>
+      <td>💻 <b>ویندوز / مک / لینوکس</b></td>
+      <td dir="ltr"><b>v2rayN</b> · <b>Hiddify</b> · <b>Nekoray</b></td>
+    </tr>
+  </tbody>
+</table>
+
+1. لینک <span dir="ltr"><code>/sub/global</code></span> یا آینهٔ گیت‌هاب <span dir="ltr"><code>subs/global.txt</code></span> (برای داخل ایران <span dir="ltr"><code>subs/ir.txt</code></span>) را کپی کنید.
+2. در اپلیکیشن وارد بخش **Subscription / اشتراک** شوید و گزینهٔ **Import from Clipboard** را بزنید.
+3. بروزرسانی خودکار اشتراک را روی هر **۱ تا ۲ ساعت** بگذارید و قبل از انتخاب سرور، یک‌بار **Real Delay / تست تاخیر واقعی** بگیرید.
+
+---
+
+<a id="deploy"></a>
+
+# 🛠️ بخش دوم: راه‌اندازی شخصی (کاملاً رایگان)
+
+می‌توانید نسخهٔ مستقل خودتان را با نام برند، کانال تلگرام و دامنهٔ شخصی بدون خرید سرور و با هزینهٔ **صفر** راه‌اندازی کنید.
+
+<a id="architecture"></a>
+
+## 🏗️ معماری سه‌لایه
+
+</div>
+
+<div dir="ltr">
+
+```text
+  ┌────────────── GitHub Actions (Free VM, Runs Hourly) ──────────────┐
+  │  16 TG channels + 19 feeds ─▶ Xray-core ─▶ Score/GeoIP ─▶ HMAC API │
+  └──────────────────────────────────┬────────────────────────────────┘
+                                     │ POST /api/ingest & /api/publish
+                      ┌──────────────▼───────────────┐
+   Cron (*/15 min) ──▶│  Cloudflare Worker + D1 DB   │──▶ Telegram Channel
+                      │  (10ms CPU · Survivors only) │──▶ GitHub subs/*.txt
+                      └──────────────▲───────────────┘
+                                     │ Optional: GET /api/claim
+  ┌──────────────────────────────────┴────────────────────────────────┐
+  │  Optional Iran Node (Termux/VPS) ─▶ Xray ─▶ POST /api/ingest (ir) │
+  └───────────────────────────────────────────────────────────────────┘
 ```
-   ┌────────────────────── GitHub Actions (رایگان، IP خارج) ──────────────────────┐
-   │  collect  →  xray + curl  →  score  →  POST /api/ingest   →  POST /api/publish│
-   └───────────────────────────────────┬──────────────────────────────────────────┘
-                                       │ HMAC
-                        ┌──────────────▼───────────────┐
-      cron هر ۱۵ دقیقه ─▶│  Cloudflare Worker (D1)      │─▶ Telegram channel
-                        │  ذخیره + ساب + تریگر          │─▶ GitHub subs/*.txt
-                        └──────────────▲───────────────┘
-                                       ▲ GET /api/claim   (اختیاری)
-   ┌───────────────────────────────────┴──────────────────────────────────────────┐
-   │  دستگاه داخل ایران  →  xray + curl  →  POST /api/ingest (vantage=ir)          │
-   │  اگر نبود: دکمهٔ ساب ایران پنهان می‌ماند، بقیهٔ سیستم کامل کار می‌کند           │
-   └──────────────────────────────────────────────────────────────────────────────┘
 
-   خواننده‌ها:  /sub/global   /sub/ir   /sub/all   +   سایت استاتیک (Cloudflare Pages)
-```
+</div>
 
-**چرا Worker خودش تست نمی‌کند؟** چون Worker روی V8 ایزوله اجرا می‌شود: نه باینری اجرا می‌کند نه سوکت خام دارد.
-همچنین سقف CPU آن ۱۰ میلی‌ثانیه در هر فراخوانی است؛ حتی پارس کردن چند هزار کانفیگ هم آن را می‌خواباند.
-پس Worker فقط «حافظه + تایمر + تحویل» است و کار سنگین روی GitHub Actions (رایگان برای ریپوی عمومی) انجام می‌شود.
+<div dir="rtl">
 
-## ۳. چیزهایی که باید بسازید (همه رایگان)
+- **چرا تست‌ها در GitHub Actions انجام می‌شوند؟** Cloudflare Worker داخل ایزولهٔ V8 با سقف ۱۰ میلی‌ثانیه CPU اجرا می‌شود و نمی‌تواند باینری Xray اجرا کند؛ بنابراین جمع‌آوری و تست در GitHub Actions (رایگان برای ریپوهای Public) انجام می‌شود و Worker نقش ذخیره، زمان‌بندی و تحویل ساب را دارد.
+- **مصرف حداقلی D1:** دیتابیس D1 فقط کانفیگ‌های سالم را نگه می‌دارد (بدون جدول تاریخچه و بدون ذخیرهٔ کانفیگ‌های مرده، با فقط یک ایندکس اصلی)؛ مصرف روزانه حدود **۱۶٬۰۰۰** نوشتن در برابر سقف رایگان **۱۰۰٬۰۰۰** است.
 
-| سرویس | نقش | سقف رایگان |
-| --- | --- | --- |
-| Cloudflare Worker + D1 | مغز، حافظه، ساب، تایمر | ۱۰۰هزار درخواست/روز، ۱۰ms CPU، ۵GB |
-| GitHub Actions | جمع‌آوری و تست (IP خارج) | برای ریپوی عمومی نامحدود |
-| Telegram Bot + Channel | انتشار ساعت‌به‌ساعت | رایگان |
-| Cloudflare Pages | سایت لیست زنده | رایگان |
-| Termux روی گوشی قدیمی (اختیاری، اگر دارید) | نقطهٔ دید ایران | رایگان |
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>بخش</th>
+      <th>سرویس</th>
+      <th>سقف پلن رایگان</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>تایمر، API، دیتابیس و ارسال تلگرام</td>
+      <td>Cloudflare Workers + D1</td>
+      <td>۱۰۰هزار درخواست/روز · ۱۰۰هزار نوشتن D1/روز · ۱۰ms CPU</td>
+    </tr>
+    <tr>
+      <td>جمع‌آوری و تست واقعی Xray</td>
+      <td>GitHub Actions</td>
+      <td>نامحدود برای ریپوی Public</td>
+    </tr>
+    <tr>
+      <td>سایت داشبورد (اختیاری)</td>
+      <td>Cloudflare Pages</td>
+      <td>۵۰۰ بیلد/ماه (پهنای باند نامحدود)</td>
+    </tr>
+    <tr>
+      <td>انتشار خودکار در کانال</td>
+      <td>Telegram Bot API</td>
+      <td>رایگان</td>
+    </tr>
+  </tbody>
+</table>
 
-## ۴. راه‌اندازی در ۱۰ دقیقه
+---
+
+## 🚀 راه‌اندازی قدم‌به‌قدم در ۱۰ دقیقه
+
+> ⚠️ **دو نکتهٔ مهم قبل از شروع:**
+> - مخزن گیت‌هاب خود را **Public** بگذارید تا دقایق GitHub Actions نامحدود بماند (در مخازن Private سهمیه فقط ۲۰۰۰ دقیقه در ماه است).
+> - فایل واقعی <span dir="ltr"><code>worker/wrangler.toml</code></span> در <span dir="ltr"><code>.gitignore</code></span> قرار دارد؛ هرگز آن را کامیت نکنید و همیشه از <span dir="ltr"><code>worker/wrangler.example.toml</code></span> کپی بگیرید.
+
+### ۱. دریافت کد و ساخت کلید مشترک (HMAC)
+
+</div>
+
+<div dir="ltr">
 
 ```bash
-git clone <repo> vpnbot && cd vpnbot
-python scripts/gen_secret.py --write      # کلید مشترک را بساز و ذخیره کن
-cd worker && npm install
-cp wrangler.example.toml wrangler.toml   # اطلاعات واقعی فقط همین‌جا می‌ماند (gitignored)
+git clone https://github.com/mjpax1383/NargolVPN.git vpnbot
+cd vpnbot
+python scripts/gen_secret.py --write
+```
+
+</div>
+
+<div dir="rtl">
+
+کلید ۶۴ کاراکتری چاپ‌شده در خروجی را ذخیره کنید؛ تستر و Worker با همین کلید درخواست‌ها را امضا و تایید می‌کنند.
+
+### ۲. ساخت دیتابیس D1 و دیپلوی Worker
+
+</div>
+
+<div dir="ltr">
+
+```bash
+cd worker
+npm install
+cp wrangler.example.toml wrangler.toml
 npx wrangler login
-npx wrangler d1 create vpnbot             # id را در wrangler.toml بگذار
+npx wrangler d1 create vpnbot
+```
+
+</div>
+
+<div dir="rtl">
+
+شناسهٔ <span dir="ltr"><code>database_id</code></span> چاپ‌شده و نام مخزن خودتان (<span dir="ltr"><code>GITHUB_REPO</code></span>) را در فایل محلی <span dir="ltr"><code>worker/wrangler.toml</code></span> قرار دهید، سپس مایگریشن، رمزها و دیپلوی را اجرا کنید:
+
+</div>
+
+<div dir="ltr">
+
+```bash
 npx wrangler d1 migrations apply vpnbot --remote
-npx wrangler secret put TESTER_SECRET     # همان کلید مرحلهٔ قبل
+
+npx wrangler secret put TESTER_SECRET
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put WORKFLOW_FILE    # hourly.yml
+
 npx wrangler deploy
 ```
 
-سپس در GitHub → Settings → Secrets: `WORKER_URL` و `TESTER_SECRET` را اضافه کنید و یک‌بار
-workflow «hourly-digest» را Run کنید. جزئیات کامل، همراه با توضیح هر خطا:
+</div>
 
-- [`docs/DEPLOY.md`](docs/DEPLOY.md) — نصب قدم‌به‌قدم
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — جریان داده، API، الگوریتم امتیاز
-- [`docs/FREE-TIERS.md`](docs/FREE-TIERS.md) — سقف هر پلتفرم و رفتار پروژه در آن سقف
-- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — خطاها و راه‌حل
-- [`docs/SOURCES.md`](docs/SOURCES.md) — افزودن/حذف منبع
+<div dir="rtl">
 
-## ۵. لینک‌هایی که به دست مخاطب می‌رسد
+> 💡 برای <span dir="ltr"><code>GITHUB_TOKEN</code></span> یک Fine-grained PAT با دسترسی **Contents: Read & write** و **Actions: Read & write** روی همان مخزن بسازید. اگر بات تلگرام نمی‌خواهید، ثبت متغیرهای تلگرام اختیاری است.
 
-| مسیر | برای چه کسی |
-| --- | --- |
-| `/sub/global` | **همهٔ** سرورهای سالم در یک لینک (کاربر خارج از ایران) |
-| `/sub/global1` … | همان ساب، تقسیم‌شده به بخش‌های ۵۰تایی (هر بخش همان ترکیب کل ساب را دارد) |
-| `/sub/ir` | کاربران داخل ایران (تست واقعی از داخل ایران، وگرنه لیست پیشنهادی) |
-| `/sub/all` | همهٔ کانفیگ‌های زنده، حتی آن‌هایی که با نگهبان خارجی رد شده‌اند |
-| `/sub/<name>/plain` | همان فایل بدون base64 (برای دیباگ) |
-| `/api/info` | لیست همین لینک‌ها + تعداد هر بخش (JSON) |
-| `/api/configs` | JSON برای سایت |
+### ۳. اتصال GitHub Actions و اولین اجرا
 
-> **یک لینک، دو رفتار.** همان آدرس ساب اگر در مرورگر باز شود یک صفحهٔ گرافیکی
-> (تعداد کانفیگ، زمان بروزرسانی، کپی و دانلود) نشان می‌دهد؛ اگر در v2rayNG، NekoBox،
-> Hiddify یا Clash اضافه شود، خودِ فایل base64 را می‌گیرد. تشخیص با `Sec-Fetch-Mode`
-> و `User-Agent` انجام می‌شود و با `?format=raw` یا `?format=html` می‌توان آن را مجبور کرد.
+در گیت‌هاب وارد بخش <span dir="ltr"><code>Settings / Secrets and variables / Actions</code></span> شوید و این دو مقدار را ثبت کنید:
 
-> **نام کانفیگ‌ها.** هر کانفیگ قبل از انتشار به شکل `NargolVPN|4821|🇩🇪` نام‌گذاری می‌شود:
-> نام برند، یک عدد، و پرچم کشور سرور. عدد از شناسهٔ خود کانفیگ مشتق می‌شود، پس تکراری
-> و بی‌ثبات نیست و بین اجراها ثابت می‌ماند. کشور هم از IP خود سرور پرسیده می‌شود
-> (سه سرویس رایگان جغرافیایی، با کش برای هر هاست)؛ اگر هیچ‌کدام جواب نداد، پرچم حذف می‌شود.
+- متغیر <span dir="ltr"><code>WORKER_URL</code></span> ← آدرس Worker (مثل <span dir="ltr"><code>https://vpnbot.example.workers.dev</code></span>)
+- متغیر <span dir="ltr"><code>TESTER_SECRET</code></span> ← همان کلید ۶۴ کاراکتری مرحلهٔ ۱
 
-> **تقسیم ساب.** نام بدون شماره همیشه **کل** خانواده است (`/sub/global` = همهٔ سرورها)؛
-> همان لیست از `/sub/global1`، `/sub/global2` … هم به بخش‌های ۵۰تایی تقسیم شده که هر بخش
-> همان ترکیب پروتکل و کشورِ کل ساب را دارد (وگرنه بخش اول پر از Shadowsocks می‌شد).
-> صفحهٔ ساب هر دو را کنار هم نشان می‌دهد و `/api/info` لیست کامل را می‌دهد.
+سپس از تب <span dir="ltr"><code>Actions / hourly-digest / Run workflow</code></span> اولین اجرا را بزنید.
 
-> **سرور «آخرین بروزرسانی».** اولین خط هر ساب یک کانفیگ نمایشی است
-> (`trojan://…@127.0.0.1:1#NargolVPN | ⏱ 2026-11-27 04:30 UTC`) که در کلاینت به عنوان
-> اولین سرور دیده می‌شود و زمان انتشار را نشان می‌دهد؛ هیچ‌وقت به شبکه وصل نمی‌شود و در
-> تعداد سرورها شمرده نمی‌شود. صفحهٔ ساب همان زمان را به شکل یک کارت جدا نشان می‌دهد.
+<details>
+<summary><b>⚙️ راه‌اندازی اختیاری سایت (Cloudflare Pages) و نود تست داخل ایران (Termux)</b></summary>
 
-> **پاک‌سازی خودکار.** هر ساعت اول سرورهای فعلی دوباره تست می‌شوند (پیرترین‌ها اول)،
-> بعد کانفیگ‌های تازه. هر کانفیگی که در تست مجدد رد شود همان لحظه از ساب حذف می‌شود،
-> و بخش‌های خالی هم از D1 و GitHub پاک می‌شوند.
+<br>
 
-## ۶. ساختار مخزن
+**سایت (<span dir="ltr"><code>site/</code></span>):** در Cloudflare بخش **Workers & Pages → Create → Pages** مخزن را متصل کنید، <span dir="ltr"><code>Build command</code></span> را خالی و <span dir="ltr"><code>Build output directory</code></span> را روی <span dir="ltr"><code>site</code></span> بگذارید. آدرس Worker را در <span dir="ltr"><code>site/config.js</code></span> و آدرس سایت را در متغیر <span dir="ltr"><code>SITE_URL</code></span> داخل <span dir="ltr"><code>worker/wrangler.toml</code></span> بگذارید و دوباره <span dir="ltr"><code>npx wrangler deploy</code></span> بزنید.
 
-```
-worker/            Cloudflare Worker (JS خالص، بدون وابستگی اجرایی)
-  src/index.js     روتر + cron + امضای HMAC
-  src/store.js     لایهٔ D1 و منطق ok_streak/fail_streak
-  src/publish.js   تلگرام + کامیت GitHub + ساخت دیجست
-  src/net.js       هش، HMAC، HTML، محافظ SSRF
-  migrations/      اسکیمای D1
-tester/            عامل پایتون (GitHub Actions یا گوشی)
-  uri.py           پارس vless/vmess/trojan/ss → کانفیگ Xray
-  xray.py          اجرای Xray، تست واقعی با curl، دانلود باینری
-  collect.py       تلگرام + فیدها + باز کردن base64
-  geo.py           کشور هر سرور برای پرچم نام کانفیگ (۳ سرویس رایگان، بدون کلید)
-  score.py         امتیاز، انتخاب، ساخت ساب و متن پست
-  agent.py         CLI: run / loop / sources / selftest
-site/              سایت استاتیک (Cloudflare Pages)
-.github/workflows/ اجراهای زمان‌بندی‌شده و ابزار سنجش منابع
-docs/              مستندات عملیاتی
-```
+**نود تست داخل ایران (<span dir="ltr"><code>--vantage ir</code></span>):** روی یک گوشی اندرویدی (Termux) یا سرور داخل ایران اجرا کنید:
 
-## ۷. مثال اجرای دستی
+<div dir="ltr">
 
 ```bash
-# تست کامل از دید خارج + انتشار
-python tester/agent.py run --worker https://vpnbot.xxx.workers.dev --secret <secret> --vantage global
+python tester/agent.py loop \
+  --worker https://vpnbot.YOUR-SUBDOMAIN.workers.dev \
+  --secret <YOUR_TESTER_SECRET> \
+  --vantage ir \
+  --interval 45
+```
 
-# فقط جمع‌آوری و تست، بدون ارسال (برای امتحان)
+</div>
+
+</details>
+
+---
+
+## 🧪 دستورات تست و دیباگ دستی
+
+</div>
+
+<div dir="ltr">
+
+```bash
+# Offline parser & Xray config generation self-check
+python tester/agent.py selftest
+
+# Local dry run (collect + Xray test without publishing)
 python tester/agent.py run --dry-run --max-new 20 --workers 16
 
-# نقطهٔ ایران روی گوشی
-python tester/agent.py loop --worker https://vpnbot.xxx.workers.dev --secret <secret> --vantage ir --interval 45
-
-# کدام منابع هنوز زنده‌اند؟
+# Check which sources in tester/sources.json still return links
 python tester/agent.py sources
 ```
 
-## ۸. محدودهٔ پشتیبانی
+</div>
 
-| پروتکل | وضعیت |
-| --- | --- |
-| VLESS (با TLS / Reality / WS / gRPC / XHTTP) | ✅ تست واقعی |
-| VMess | ✅ |
-| Trojan | ✅ |
-| Shadowsocks | ✅ |
-| Hysteria2 / TUIC | ❌ هستهٔ Xray آن‌ها را ندارد؛ برای پشتیبانی باید هسته به sing-box تغییر کند |
-| MTProto (پراکسی تلگرام) | ❌ اعتبارسنجی نیاز به اکانت تلگرام و کلاینت دارد، نه Xray |
-| WireGuard | ❌ |
+<div dir="rtl">
 
-اگر کانال شما بیشتر Hysteria2 منتشر می‌کند، این نسخه آن‌ها را نادیده می‌گیرد (لینک‌هایشان پارس نمی‌شود و خطا هم نمی‌دهد).
+---
 
-**ترکیب پروتکل‌ها:** بیشتر منابع عمومی پر از Shadowsocks هستند، ولی کلاینت‌ها روی VLESS/VMess پایدارترند.
-برای همین هنگام ساختن هر ساب، SS حداکثر ۱۵٪ و Trojan حداکثر ۲۰٪ جا می‌گیرند و بقیه به VLESS/VMess می‌رسد
-(در `tester/score.py`، دیکشنری `PROTO_SHARE`). نتیجه در خط «🧩» پست تلگرام دیده می‌شود.
-چون SS فراوان‌تر است، بدون سقف بخش اول ساب همیشه از SS پر می‌شد؛ حالا `interleave()` پروتکل‌ها را
-در تمام بخش‌ها پخش می‌کند تا هر بخش همان ترکیب کل ساب را داشته باشد.
-اگر تعداد VLESS/VMess کم بود، ساب کوچک‌تر می‌شود؛ برای جبران، منابع VLESS-محور اضافه شده‌اند.
+## 📂 ساختار مخزن و مستندات تکمیلی
 
-## ۹. چند نکتهٔ مهم
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>مسیر</th>
+      <th>توضیح</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="ltr"><code>worker/</code></td>
+      <td>کد Cloudflare Worker، لایهٔ D1، صفحهٔ گرافیکی ساب و ارسال تلگرام/گیت‌هاب (به همراه <span dir="ltr"><code>wrangler.example.toml</code></span>)</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><code>tester/</code></td>
+      <td>جمع‌آوری منابع، تست Xray، GeoIP، امتیازدهی و ترکیب ساب‌ها</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><code>site/</code></td>
+      <td>سایت استاتیک داشبورد برای Cloudflare Pages</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><code>subs/</code></td>
+      <td>آینهٔ خودکار ساب‌ها روی گیت‌هاب</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><code>.github/workflows/</code></td>
+      <td>اجرای ساعتی (<span dir="ltr"><code>hourly.yml</code></span>) و بررسی سلامت منابع (<span dir="ltr"><code>probe-sources.yml</code></span>)</td>
+    </tr>
+    <tr>
+      <td dir="ltr"><code>scripts/</code></td>
+      <td>ابزار ساخت کلید HMAC (<span dir="ltr"><code>gen_secret.py</code></span>)</td>
+    </tr>
+  </tbody>
+</table>
 
-- **این ابزار «تستِ واقعی» است، نه تضمین.** کانفیگ عمومی ممکن است یک ساعت بعد بمیرد؛ به همین دلیل هر ساعت بازبینی می‌شود و بعد از دو شکست پشت‌سرهم بازنشسته می‌شود.
-- **`workers.dev` در ایران ناپایدار است.** همیشه حداقل دو آینه (GitHub raw / jsDelivr / Pages / هاست شخصی) داشته باشید؛ در `docs/DEPLOY.md` توضیح داده شده.
-- **کلیدها را کامیت نکنید.** `.dev.vars` و `TESTER_SECRET` فقط در Secrets هستند.
-- **مسئولیت حقوقی:** کانفیگ‌ها از کانال‌های عمومی بازنشر می‌شوند؛ قبل از عمومی کردن کانال، قوانین محل خودتان را در نظر بگیرید.
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th>مستند</th>
+      <th>موضوع</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td dir="ltr">📘 <a href="docs/DEPLOY.md"><code>docs/DEPLOY.md</code></a></td>
+      <td>راهنمای نصب قدم‌به‌قدم و کامل</td>
+    </tr>
+    <tr>
+      <td dir="ltr">🏛️ <a href="docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a></td>
+      <td>معماری سیستم، اسکیمای D1 و فرمول امتیازدهی</td>
+    </tr>
+    <tr>
+      <td dir="ltr">💸 <a href="docs/FREE-TIERS.md"><code>docs/FREE-TIERS.md</code></a></td>
+      <td>محدودیت‌های پلن رایگان و محاسبات دقیق نوشتن در D1</td>
+    </tr>
+    <tr>
+      <td dir="ltr">📡 <a href="docs/SOURCES.md"><code>docs/SOURCES.md</code></a></td>
+      <td>نحوهٔ افزودن و حذف منابع جمع‌آوری</td>
+    </tr>
+    <tr>
+      <td dir="ltr">🔧 <a href="docs/TROUBLESHOOTING.md"><code>docs/TROUBLESHOOTING.md</code></a></td>
+      <td>رفع خطاها و اشکالات رایج</td>
+    </tr>
+  </tbody>
+</table>
 
-## ۱۰. لایسنس
+---
 
-MIT — استفاده، تغییر و انتشار آزاد.
+> ⚠️ **سلب مسئولیت:** کانفیگ‌ها به‌صورت خودکار از منابع عمومی جمع‌آوری و تست می‌شوند و تضمینی برای پایداری طولانی‌مدت تک‌تک سرورها وجود ندارد. پیش از انتشار عمومی، قوانین محلی خود را در نظر بگیرید.
+
+منتشرشده تحت لایسنس [MIT](LICENSE).
+
+</div>
