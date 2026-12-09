@@ -387,7 +387,16 @@ def publish(wc: WorkerClient, stats: dict, dry_run: bool) -> dict:
     stats["ir_mode"] = "tested" if ir_tested else "heuristic"
     stats["alive"] = len(global_sel)
     stats["protos"] = scoring.protocol_mix(global_sel)
-    stats["countries"] = len({codes[host] for host in (str(item.get("host") or "").lower() for item in global_sel) if codes.get(host)})
+    flag_counts = {}
+    for item in global_sel:
+        code = codes.get(str(item.get("host") or "").lower(), "")
+        if code:
+            flag_counts[code] = flag_counts.get(code, 0) + 1
+    stats["countries"] = len(flag_counts)
+    stats["flags"] = [
+        geo_mod.flag(code)
+        for code, _ in sorted(flag_counts.items(), key=lambda pair: -pair[1])
+    ]
     ir_urls = ([base + "/sub/ir"] + [base + "/sub/ir" + str(n) for n in range(1, families.get("ir", 0) + 1)]) if ir_sel else []
     global_urls = [base + "/sub/global"] + [base + "/sub/global" + str(n) for n in range(1, families["global"] + 1)]
     digest = scoring.build_digest(
@@ -581,13 +590,14 @@ def cmd_selftest(args) -> int:
     fit_ss = scoring.iran_fit({"uri": SAMPLES[2]})
     assert fit_reality > 0.8 and fit_ss < 0.1, (fit_reality, fit_ss)
     digest = scoring.build_digest(
-        {"alive": 3, "ir": 1, "ir_mode": "heuristic"},
+        {"alive": 3, "ir": 1, "ir_mode": "heuristic", "countries": 2, "flags": ["🇩🇪", "🇳🇱"], "protos": {"vless": 2, "vmess": 1}},
         [],
         {"global": ["https://x/sub/global", "https://x/sub/global1"], "ir": ["https://x/sub/ir"]},
         1795700000,
     )
-    assert "پیشنهادی برای ایران" in digest, digest
-    assert digest.index("https://x/sub/global</code>") < digest.index("global1"), digest
+    assert "منتخب Reality / TLS" in digest, digest
+    assert "https://x/sub/global</code>" in digest and "global1" not in digest, digest
+    assert "🇩🇪 🇳🇱" in digest and "17:03 به وقت تهران" in digest, digest
     if args.worker:
         wc = WorkerClient(args.worker, args.secret)
         health = wc.get("/health", signed=False)

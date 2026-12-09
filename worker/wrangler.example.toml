@@ -30,7 +30,7 @@ MAX_IR_CLAIM = "120"
 GITHUB_REPO = "YOUR_GH_USER/YOUR_REPO"
 GITHUB_BRANCH = "main"
 SUB_PATH = "subs/all.txt"
-PUBLIC_BASE = ""
+PUBLIC_BASE = ""   # Optional custom domain, e.g. https://v2ray.example.com
 SITE_URL = ""
 
 # Secrets (set with `wrangler secret put NAME`):

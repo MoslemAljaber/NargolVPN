@@ -236,6 +236,159 @@ export function renderSubPage(input) {
   return body;
 }
 
+export function renderLandingPage(input) {
+  const { base, subs = [], irMode = "tested", repo = "", branch = "main", site = "" } = input;
+  const byName = {};
+  let latest = 0;
+  for (const row of subs) {
+    byName[row.name] = row;
+    if (Number(row.updated_at || 0) > latest) latest = Number(row.updated_at);
+  }
+  const chunksOf = (family) =>
+    subs
+      .filter((item) => new RegExp("^" + family + "\\d+$").test(item.name))
+      .sort((a, b) => Number(a.name.slice(family.length)) - Number(b.name.slice(family.length)));
+
+  const cards = [
+    {
+      family: "global",
+      icon: "🌍",
+      title: "ساب جهانی",
+      badge: "پیشنهادی",
+      primary: true,
+      desc: "سرورهای سالم و تست‌شده با بهترین تنوع کشور و اولویت VLESS و VMess.",
+    },
+    {
+      family: "ir",
+      icon: "🇮🇷",
+      title: "ساب مناسب ایران",
+      badge: irMode === "tested" ? "تست‌شده از ایران" : "منتخب Reality / TLS",
+      primary: false,
+      desc: irMode === "tested"
+        ? "کانفیگ‌هایی که از داخل شبکهٔ ایران با موفقیت تست شده‌اند."
+        : "گزیده‌ای از سرورهای TLS، Reality و سازگار با پورت‌های CDN.",
+    },
+    {
+      family: "all",
+      icon: "📦",
+      title: "ساب کامل",
+      badge: "همه سرورها",
+      primary: false,
+      desc: "تمامی کانفیگ‌های زندهٔ حال حاضر در یک لینک واحد.",
+    },
+  ].filter((item) => byName[item.family] && Number(byName[item.family].count) > 0);
+
+  const cardsHtml = cards.map((item) => {
+    const main = byName[item.family];
+    const url = base + "/sub/" + item.family;
+    const chunks = chunksOf(item.family);
+    const pills = chunks.length > 1
+      ? '<div class="chunks"><span class="clbl">بسته‌های ۵۰تایی:</span>' + chunks.map((ch) =>
+          '<a class="pill" href="/sub/' + esc(ch.name) + '">بخش ' + esc(ch.name.slice(item.family.length)) +
+          " <b>" + esc(ch.count) + "</b></a>").join("") + "</div>"
+      : "";
+    return '<section class="scard' + (item.primary ? " main" : "") + '">' +
+      '<div class="shead"><div class="stitle"><span>' + item.icon + "</span><div><b>" + esc(item.title) +
+      '</b><small class="sbadge">' + esc(item.badge) + '</small></div></div>' +
+      '<div class="scount"><b>' + esc(main.count) + "</b><span>سرور</span></div></div>" +
+      '<p class="sdesc">' + esc(item.desc) + "</p>" +
+      '<div class="surl" dir="ltr">' + esc(url) + "</div>" +
+      '<div class="sactions">' +
+      '<button class="btn' + (item.primary ? " primary" : "") + '" data-copy="' + esc(url) + '">کپی لینک ساب</button>' +
+      '<a class="btn ghost" href="/sub/' + esc(item.family) + '">مشاهده سرورها</a>' +
+      "</div>" + pills + "</section>";
+  }).join("");
+
+  const mirrorHtml = repo && repo.indexOf("/") > 0
+    ? '<section class="guide"><h2>🪞 لینک کمکی (آینهٔ گیت‌هاب)</h2>' +
+      '<p class="gtext">اگر روی اینترنت شما دامنهٔ اصلی کند یا ناپایدار است، از آینهٔ گیت‌هاب استفاده کنید:</p>' +
+      '<div class="mbtns">' +
+      '<button class="mbtn" data-copy="https://raw.githubusercontent.com/' + esc(repo) + "/" + esc(branch) + '/subs/global.txt">کپی آینهٔ جهانی</button>' +
+      '<button class="mbtn" data-copy="https://raw.githubusercontent.com/' + esc(repo) + "/" + esc(branch) + '/subs/ir.txt">کپی آینهٔ ایران</button>' +
+      "</div></section>"
+    : "";
+
+  return [
+    "<!doctype html>",
+    '<html lang="fa" dir="rtl"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
+    '<meta name="color-scheme" content="dark">',
+    '<meta name="theme-color" content="#080a0d">',
+    "<title>NargolVPN · کانفیگ‌های رایگان و تست‌شدهٔ V2Ray</title>",
+    "<style>",
+    ":root{--bg:#080a0d;--card:#12161d;--card2:#171c25;--line:#242b37;--text:#eef2f7;--muted:#8b95a6;--accent:#3ddc97;--radius:18px}",
+    "*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}",
+    "body{margin:0;color:var(--text);line-height:1.7;padding:0 0 44px;",
+    'font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;',
+    "background:radial-gradient(920px 440px at 85% -10%,#122b21 0%,transparent 62%),radial-gradient(760px 380px at 8% 0%,#141d31 0%,transparent 56%),var(--bg)}",
+    ".wrap{max-width:680px;margin:0 auto;padding:16px 14px}",
+    ".top{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:#080a0dcc;border-bottom:1px solid var(--line);margin:0 -14px 16px;padding:10px 14px;display:flex;align-items:center;gap:10px}",
+    ".brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.2px}",
+    ".dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}",
+    ".live{margin-inline-start:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}",
+    ".live b{color:var(--accent);font-weight:700}",
+    ".hero{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:14px}",
+    ".hero h1{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.4}",
+    ".hero p{margin:0;color:var(--muted);font-size:13px}",
+    ".tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}",
+    ".tag{font-size:11px;color:#cfe7dc;background:#0e1f19;border:1px solid #1d4a3a;border-radius:999px;padding:3px 10px}",
+    ".scard{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}",
+    ".scard.main{border-color:#1f4c3b;box-shadow:0 8px 28px #0a1f1640}",
+    ".shead{display:flex;align-items:center;justify-content:space-between;gap:12px}",
+    ".stitle{display:flex;align-items:center;gap:10px;min-width:0}",
+    ".stitle>span{font-size:24px;line-height:1}",
+    ".stitle b{display:block;font-size:15.5px;font-weight:800}",
+    ".sbadge{display:inline-block;margin-top:2px;font-size:10.5px;color:var(--muted);background:#0d121a;border:1px solid var(--line);border-radius:999px;padding:1px 8px}",
+    ".scard.main .sbadge{color:var(--accent);background:#0f2a20;border-color:#1d4a3a}",
+    ".scount{text-align:center;background:#0d121a;border:1px solid var(--line);border-radius:13px;padding:6px 12px;flex:0 0 auto}",
+    ".scount b{display:block;font-size:18px;font-weight:800;line-height:1.1;color:var(--accent)}",
+    ".scount span{font-size:10px;color:var(--muted)}",
+    ".sdesc{margin:10px 0 12px;font-size:12.5px;color:var(--muted)}",
+    ".surl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#cdd7e4;background:#0b0f15;border:1px solid var(--line);border-radius:11px;padding:8px 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}",
+    ".sactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}",
+    ".btn{display:flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#1b222e;color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}",
+    ".btn.primary{background:linear-gradient(180deg,#3ddc97,#2ab97c);color:#06231a;border-color:transparent}",
+    ".btn.ghost{background:#0e131b;color:#cfd7e3}",
+    ".btn:active,.mbtn:active{transform:scale(.98)}",
+    ".chunks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}",
+    ".clbl{font-size:11px;color:var(--muted);margin-inline-end:2px}",
+    ".pill{font-size:11.5px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#0e131b}",
+    ".pill b{color:var(--text);margin-inline-start:3px}",
+    ".guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}",
+    ".guide h2{margin:0 0 8px;font-size:14.5px;font-weight:800}",
+    ".gtext{margin:0 0 10px;font-size:12px;color:var(--muted)}",
+    ".steps{margin:0;padding-inline-start:18px;font-size:12.5px;color:#cfd7e3;line-height:1.9}",
+    ".mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
+    ".mbtn{padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:#161c26;color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}",
+    "footer{margin-top:22px;color:var(--muted);font-size:11px;text-align:center;line-height:1.9}",
+    "footer b{color:#c9d2de}",
+    ".toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:88%;background:var(--accent);color:#06231a;font-weight:800;font-size:12.5px;padding:9px 18px;border-radius:999px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:20}",
+    ".toast.show{opacity:1;transform:translateY(0)}",
+    "@media(max-width:430px){.sactions,.mbtns{grid-template-columns:1fr}}",
+    "</style></head><body><div class=\"wrap\">",
+    '<div class="top"><div class="brand"><span class="dot"></span>NargolVPN</div>' +
+    (latest ? '<span class="live">بروزرسانی <b>' + esc(agoText(latest)) + "</b></span>" : "") + "</div>",
+    '<section class="hero"><h1>کانفیگ‌های رایگان و تست‌شدهٔ V2Ray</h1>' +
+    "<p>هر ساعت جمع‌آوری و با هستهٔ واقعی Xray تست می‌شوند تا فقط سرورهای آمادهٔ اتصال منتشر شوند.</p>" +
+    '<div class="tags"><span class="tag">✅ تست واقعی Xray</span><span class="tag">🔄 آپدیت ساعتی</span><span class="tag">🌍 تفکیک کشور و پروتکل</span></div></section>',
+    cardsHtml || '<section class="guide"><p class="gtext">سرورها در حال آماده‌سازی هستند؛ لطفاً چند دقیقه دیگر دوباره سر بزنید.</p></section>',
+    mirrorHtml,
+    '<section class="guide"><h2>📱 راهنمای سریع اتصال</h2><ol class="steps">' +
+    "<li>روی دکمهٔ <b>کپی لینک ساب</b> بزنید.</li>" +
+    '<li>در اپلیکیشن‌هایی مثل <b dir="ltr">v2rayNG · Hiddify · NekoBox · Streisand</b> گزینهٔ افزودن اشتراک از کلیپ‌بورد را بزنید.</li>' +
+    "<li>بروزرسانی خودکار اشتراک را روی هر ۱ تا ۲ ساعت بگذارید.</li>" +
+    "</ol></section>",
+    "<footer><b>NargolVPN</b> · " + (latest ? esc(stampText(latest)) : "سرویس اشتراک ساعتی") +
+    (site ? " · " + esc(site) : "") + "</footer>",
+    '<div class="toast" id="toast">لینک کپی شد</div>',
+    "</div><script>",
+    "function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},1500)}",
+    "function put(text){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text)}return new Promise(function(res,rej){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy')?res():rej(new Error('copy'))}catch(e){rej(e)}document.body.removeChild(a)})}",
+    "document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){put(b.dataset.copy).then(function(){toast('لینک ساب کپی شد')},function(){toast('کپی نشد، آدرس را دستی کپی کنید')})})});",
+    "</script></body></html>",
+  ].join(String.fromCharCode(10));
+}
+
 function agoText(updatedAt) {
   const ts = Number(updatedAt) * 1000;
   if (!ts) return "—";

@@ -92,7 +92,8 @@ def collect(sources: dict, log=print) -> tuple:
             targets.append(("tg:" + str(channel).lstrip("@"), telegram_url(str(channel))))
     for url in sources.get("raw_urls", []):
         if url and not str(url).startswith("#"):
-            targets.append(("raw:" + str(url).rsplit("/", 1)[-1], url))
+            label = str(url).strip("/").rsplit("/", 1)[-1] or str(url)
+            targets.append(("raw:" + label, url))
 
     cap = int(sources.get("max_per_source", 700))
     found: dict = {}
@@ -146,5 +147,6 @@ def probe_sources(sources: dict, log=print) -> list:
         text, status, error = fetch(url, timeout=15)
         links = len(harvest_text(text)) if text else 0
         out.append({"target": url, "status": status, "links": links, "error": error})
-        log("%-40s %s links=%d %s" % (url.rsplit("/", 1)[-1][:40], status, links, error))
+        label = url.strip("/").rsplit("/", 1)[-1] or url
+        log("%-40s %s links=%d %s" % (label[:40], status, links, error))
     return out

@@ -37,16 +37,22 @@ function chunkButtons(env, origin, family, total, icon, label) {
 export function replyMarkup(env, origin, chunks) {
   const global = Math.max(1, Math.min(9, Number((chunks && chunks.global) || 1)));
   const ir = Math.max(0, Math.min(9, Number((chunks && chunks.ir) || 0)));
-  // First row is always the whole family on one link; the chunks follow underneath.
-  const rows = [[{ text: "🌍 همه سرورها (یک لینک)", url: subUrl(env, origin, "global") }]];
+  // Top row: main whole-family subscriptions side-by-side; chunk rows underneath.
+  const mainRow = [{ text: "🌍 ساب جهانی", url: subUrl(env, origin, "global") }];
+  if (ir > 0) mainRow.push({ text: "🇮🇷 ساب ایران", url: subUrl(env, origin, "ir") });
+  const rows = [mainRow];
   if (global > 1) rows.push(...chunkButtons(env, origin, "global", global, "🌍", "ساب جهانی"));
-  if (ir > 0) {
-    rows.push([{ text: "🇮🇷 همه سرورهای ساب ایران", url: subUrl(env, origin, "ir") }]);
-    if (ir > 1) rows.push(...chunkButtons(env, origin, "ir", ir, "🇮🇷", "ساب ایران"));
+  if (ir > 1) rows.push(...chunkButtons(env, origin, "ir", ir, "🇮🇷", "ساب ایران"));
+  const footer = [{ text: "🌐 صفحهٔ اصلی", url: publicBase(env, origin) }];
+  const repo = (env.GITHUB_REPO || "").trim();
+  if (repo && repo.indexOf("/") > 0) {
+    const branch = (env.GITHUB_BRANCH || "main").trim();
+    footer.push({ text: "🪞 آینهٔ گیت‌هاب", url: "https://raw.githubusercontent.com/" + repo + "/" + branch + "/subs/global.txt" });
   }
   const site = (env.SITE_URL || "").trim();
-  if (site) rows.push([{ text: "📊 لیست زنده و وضعیت", url: site }]);
-  return { inline_keyboard: rows.length ? rows : chunkButtons(env, origin, "global", 1, "🌍", "ساب جهانی") };
+  if (site) footer.push({ text: "📊 لیست زنده", url: site });
+  rows.push(footer);
+  return { inline_keyboard: rows };
 }
 
 export async function sendTelegram(env, html, markup) {
@@ -165,34 +171,31 @@ export async function pushSubsToGithub(env, subs) {
 }
 
 export function buildDigest(input) {
-  const { stats = {}, best = [], subs = {} } = input;
+  const { stats = {}, subs = {} } = input;
   const fmt = (n) => (Number(n) || 0).toLocaleString("en-US");
-  const lines = [];
-  lines.push("🔄 <b>بروزرسانی ساعتی کانفیگ‌ها</b>");
-  lines.push("");
-  lines.push("🧪 تست‌شده: " + fmt(stats.tested) + " · ✅ سالم: " + fmt(stats.alive) + " · 🇮🇷 سازگار با ایران: " + fmt(stats.ir));
-  const irLabel = stats.ir_mode === "tested" ? "🇮🇷 ساب ایران" : "🇮🇷 پیشنهادی برای ایران";
-  const families = [
-    ["🌍 ساب جهانی (همه سرورها)", Array.isArray(subs.global) ? subs.global : [subs.global]],
-    [irLabel, Number(stats.ir) > 0 ? (Array.isArray(subs.ir) ? subs.ir : [subs.ir]) : []],
-  ];
-  for (const [label, urls] of families) {
-    const list = (urls || []).filter(Boolean);
-    if (!list.length) continue;
-    // Index 0 is the whole family, the rest are the 50-config chunks.
-    lines.push(label + ": <code>" + list[0] + "</code>");
-    list.slice(1).forEach((url, index) => lines.push("   ▸ بخش " + (index + 1) + ": <code>" + url + "</code>"));
+  const globalUrls = (Array.isArray(subs.global) ? subs.global : [subs.global]).filter(Boolean);
+  const irUrls = Number(stats.ir) > 0 ? (Array.isArray(subs.ir) ? subs.ir : [subs.ir]).filter(Boolean) : [];
+  const countries = Number(stats.countries) || 0;
+  let head = "✅ <b>" + fmt(stats.alive) + "</b> سرور سالم و آمادهٔ اتصال";
+  if (countries > 0) head += " از <b>" + fmt(countries) + "</b> کشور";
+  const lines = ["⚡ <b>NargolVPN · آپدیت ساعتی سرورها</b>", "", head];
+  if (irUrls.length) {
+    const mode = stats.ir_mode === "tested" ? "تست‌شده از ایران" : "منتخب Reality / TLS";
+    lines.push("🇮🇷 ویژهٔ ایران: <b>" + fmt(stats.ir) + "</b> سرور (" + mode + ")");
   }
+  const flags = Array.isArray(stats.flags) ? stats.flags.filter(Boolean) : [];
+  if (flags.length) lines.push("🌍 لوکیشن‌ها: " + flags.slice(0, 12).join(" "));
   lines.push("");
-  if (best.length) {
-    lines.push("<b>🏆 سریع‌ترین‌ها</b>");
-    best.slice(0, 8).forEach((item, i) => {
-      const badge = item.works_ir ? "🇮🇷" : "🌍";
-      lines.push((i + 1) + ". " + badge + " <code>" + String(item.host || "").slice(0, 40) + ":" + item.port + "</code> · " + (item.latency_ms || 0) + "ms · " + String(item.proto || "").toUpperCase());
-    });
+  lines.push("🔗 <b>لینک‌های اشتراک</b> <i>(لمس = کپی)</i>");
+  if (globalUrls[0]) lines.push("🌍 <b>جهانی:</b>\n<code>" + globalUrls[0] + "</code>");
+  if (irUrls[0]) lines.push("🇮🇷 <b>ایران:</b>\n<code>" + irUrls[0] + "</code>");
+  lines.push("");
+  lines.push("💡 <i>در v2rayNG و Hiddify «بروزرسانی اشتراک» را بزنید. برای بسته‌های سبک ۵۰تایی از دکمه‌های زیر استفاده کنید.</i>");
+  if (input.generated_at) {
+    const utc = new Date(input.generated_at * 1000).toISOString().slice(11, 16) + " UTC";
+    const tehran = new Date((input.generated_at + 12600) * 1000).toISOString().slice(11, 16);
+    lines.push("🕒 " + tehran + " به وقت تهران (" + utc + ")");
   }
-  lines.push("");
-  lines.push("⏱ زمان تست: " + (input.generated_at ? new Date(input.generated_at * 1000).toISOString().slice(11, 16) + " UTC" : "—"));
   return lines.join("\n");
 }
 

@@ -215,45 +215,49 @@ def interleave(items: list) -> list:
 
 def build_digest(stats: dict, best: list, subs: dict, generated_at: float) -> str:
     fmt = lambda value: "{:,}".format(int(value or 0))
-    stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(generated_at))
+    utc_stamp = time.strftime("%H:%M UTC", time.gmtime(generated_at))
+    ir_stamp = time.strftime("%H:%M", time.gmtime(generated_at + 3.5 * 3600))
     global_urls = [url for url in (subs.get("global") or []) if url]
     ir_urls = [url for url in (subs.get("ir") or []) if url] if int(stats.get("ir") or 0) > 0 else []
     ir_count = int(stats.get("ir") or 0)
-    head = "🧪 تست‌شده: " + fmt(stats.get("tested")) + " · ✅ سالم: " + fmt(stats.get("alive"))
-    if ir_urls:
-        head += " · 🇮🇷 سازگار با ایران: " + fmt(ir_count)
+    countries = int(stats.get("countries") or 0)
+
+    head = "✅ <b>" + fmt(stats.get("alive")) + "</b> سرور سالم و آمادهٔ اتصال"
+    if countries > 0:
+        head += " از <b>" + fmt(countries) + "</b> کشور"
+
     lines = [
-        "🔄 <b>بروزرسانی ساعتی کانفیگ‌ها</b>",
+        "⚡ <b>NargolVPN · آپدیت ساعتی سرورها</b>",
         "",
         head,
     ]
+    if ir_urls:
+        ir_mode = "تست‌شده از ایران" if stats.get("ir_mode") == "tested" else "منتخب Reality / TLS"
+        lines.append("🇮🇷 ویژهٔ ایران: <b>" + fmt(ir_count) + "</b> سرور (" + ir_mode + ")")
+
     mix = stats.get("protos") or {}
     if mix:
-        parts = [proto.upper() + " " + fmt(mix[proto]) for proto in ("vless", "vmess", "trojan", "ss") if mix.get(proto)]
-        line = "🧩 " + " · ".join(parts)
-        if int(stats.get("countries") or 0) > 0:
-            line += " · 🌍 " + fmt(stats["countries"]) + " کشور"
-        lines.append(line)
-    ir_label = "🇮🇷 ساب ایران" if stats.get("ir_mode") == "tested" else "🇮🇷 پیشنهادی برای ایران"
-    for label, urls in (("🌍 ساب جهانی (همه سرورها)", global_urls), (ir_label, ir_urls)):
-        if not urls:
-            continue
-        # The first link is always the whole family; the rest are the 50-config chunks.
-        lines.append(label + ": <code>" + urls[0] + "</code>")
-        for index, url in enumerate(urls[1:], start=1):
-            lines.append("   ▸ بخش " + str(index) + ": <code>" + url + "</code>")
-    if best:
-        lines.append("")
-        lines.append("<b>🏆 سریع‌ترین‌ها</b>")
-        for index, item in enumerate(best[:8], start=1):
-            badge = "🇮🇷" if item.get("works_ir") else "🌍"
-            host = str(item.get("host") or "")[:38]
-            lines.append(
-                "%d. %s <code>%s:%s</code> · %sms · %s"
-                % (index, badge, host, item.get("port"), item.get("latency_ms") or 0, str(item.get("proto") or "").upper())
-            )
+        names = {"vless": "VLESS", "vmess": "VMess", "trojan": "Trojan", "ss": "SS"}
+        parts = ["<code>" + names[p] + "</code> " + fmt(mix[p]) for p in ("vless", "vmess", "trojan", "ss") if mix.get(p)]
+        if parts:
+            lines.append("🧩 " + " · ".join(parts))
+
+    flags = [f for f in (stats.get("flags") or []) if f]
+    if flags:
+        lines.append("🌍 لوکیشن‌ها: " + " ".join(flags[:12]))
+
     lines.append("")
-    lines.append("⏱ " + stamp)
+    lines.append("🔗 <b>لینک‌های اشتراک</b> <i>(لمس = کپی)</i>")
+    if global_urls:
+        lines.append("🌍 <b>جهانی:</b>")
+        lines.append("<code>" + global_urls[0] + "</code>")
+    if ir_urls:
+        lines.append("🇮🇷 <b>ایران:</b>")
+        lines.append("<code>" + ir_urls[0] + "</code>")
+
+    lines.append("")
+    lines.append("💡 <i>در v2rayNG و Hiddify «بروزرسانی اشتراک» را بزنید. برای بسته‌های سبک ۵۰تایی از دکمه‌های زیر استفاده کنید.</i>")
+    lines.append("🕒 " + ir_stamp + " به وقت تهران (" + utc_stamp + ")")
     return "\n".join(lines)
 
 

@@ -24,7 +24,7 @@
 
 ---
 
-**NargolVPN** is a zero-cost, automated proxy collector and verifier. Every hour it scrapes **16 public Telegram channels** and **19 GitHub feeds**, boots real **Xray-core** tunnels to verify actual connectivity and latency, retires dead nodes on the next pass, and publishes curated subscriptions across Cloudflare Workers, GitHub mirrors, and Telegram.
+**NargolVPN** is a zero-cost, automated proxy collector and verifier. Every hour it scrapes **19 public Telegram channels** and **7 web/GitHub feeds**, boots real **Xray-core** tunnels to verify actual connectivity and latency, retires dead nodes on the next pass, and publishes curated subscriptions across Cloudflare Workers, GitHub mirrors, and Telegram.
 
 > 📌 **Two ways to use this repository:** grab one of the live subscription links in **Part 1**, or follow **Part 2** to deploy your own private instance in 10 minutes on free tiers.
 
@@ -38,10 +38,10 @@ Import any link below directly into your VPN client, or open it in a browser:
 
 | Type & Purpose | Direct Subscription URL |
 | --- | --- |
-| 🌍 **Global — Full (Recommended)**<br>Up to 200 healthy configs with balanced protocol & country mix | [`https://vpnbot.iamstarboy83.workers.dev/sub/global`](https://vpnbot.iamstarboy83.workers.dev/sub/global) |
-| ✂️ **Global — 50-Config Chunks**<br>Same pool split into lighter chunks (`global1` … `global4`) for mobile devices | [`https://vpnbot.iamstarboy83.workers.dev/sub/global1`](https://vpnbot.iamstarboy83.workers.dev/sub/global1) |
-| 🇮🇷 **Iran-Oriented**<br>Up to 120 configs prioritizing `Reality / TLS / CDN` (`ir1` … `ir3`) | [`https://vpnbot.iamstarboy83.workers.dev/sub/ir`](https://vpnbot.iamstarboy83.workers.dev/sub/ir) |
-| 📦 **All Alive Pool**<br>Every verified config up to 200 entries (`all1` … `all4`) | [`https://vpnbot.iamstarboy83.workers.dev/sub/all`](https://vpnbot.iamstarboy83.workers.dev/sub/all) |
+| 🌍 **Global — Full (Recommended)**<br>Up to 200 healthy configs with balanced protocol & country mix | [`https://v2ray.mjpax.qzz.io/sub/global`](https://v2ray.mjpax.qzz.io/sub/global) |
+| ✂️ **Global — 50-Config Chunks**<br>Same pool split into lighter chunks (`global1` … `global4`) for mobile devices | [`https://v2ray.mjpax.qzz.io/sub/global1`](https://v2ray.mjpax.qzz.io/sub/global1) |
+| 🇮🇷 **Iran-Oriented**<br>Up to 120 configs prioritizing `Reality / TLS / CDN` (`ir1` … `ir3`) | [`https://v2ray.mjpax.qzz.io/sub/ir`](https://v2ray.mjpax.qzz.io/sub/ir) |
+| 📦 **All Alive Pool**<br>Every verified config up to 200 entries (`all1` … `all4`) | [`https://v2ray.mjpax.qzz.io/sub/all`](https://v2ray.mjpax.qzz.io/sub/all) |
 
 > 💡 **One URL, two modes:**
 > - **In a browser:** opens an interactive web page with search, protocol/country filters, live latency badges, chunk navigation, and one-click copy.
@@ -52,9 +52,9 @@ Import any link below directly into your VPN client, or open it in a browser:
 
 <a id="mirrors"></a>
 
-## 🪞 Iran-Friendly Mirrors (No `workers.dev`)
+## 🪞 Iran-Friendly Mirrors (Fallback Links)
 
-Because `*.workers.dev` can be throttled or blocked on some Iranian ISPs, every publish mirrors Base64 files directly to GitHub and jsDelivr CDN:
+If the primary domain is throttled or blocked on your ISP, every publish also mirrors Base64 files directly to GitHub and jsDelivr CDN:
 
 | Mirror | Direct Subscription URL (Base64) |
 | --- | --- |
@@ -64,7 +64,7 @@ Because `*.workers.dev` can be throttled or blocked on some Iranian ISPs, every 
 | ⚡ **jsDelivr CDN — Global**<br>Fast CDN edge inside Iran (multi-hour cache) | [`https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt`](https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/global.txt) |
 | ⚡ **jsDelivr CDN — Iran**<br>Fast CDN mirror for Iran list | [`https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt`](https://cdn.jsdelivr.net/gh/mjpax1383/NargolVPN@main/subs/ir.txt) |
 
-Machine-readable endpoints: [`/api/info`](https://vpnbot.iamstarboy83.workers.dev/api/info) · [`/api/configs`](https://vpnbot.iamstarboy83.workers.dev/api/configs) · [`/health`](https://vpnbot.iamstarboy83.workers.dev/health) · [`subs/README.md`](subs/README.md)
+Live endpoints: [Web Home](https://v2ray.mjpax.qzz.io) · [`/api/info`](https://v2ray.mjpax.qzz.io/api/info) · [`/api/configs`](https://v2ray.mjpax.qzz.io/api/configs) · [`/health`](https://v2ray.mjpax.qzz.io/health) · [`subs/README.md`](subs/README.md)
 
 ---
 
@@ -111,7 +111,7 @@ Instead of unreliable TCP pings, the Python tester spawns **Xray-core** locally,
 | 🍎 **iOS / iPadOS** | **Streisand** · **V2Box** · **Shadowrocket** |
 | 💻 **Desktop** | **v2rayN** · **Hiddify** · **Nekoray** |
 
-1. Copy `https://vpnbot.iamstarboy83.workers.dev/sub/global` (or a GitHub Raw mirror inside Iran).
+1. Copy `https://v2ray.mjpax.qzz.io/sub/global` (or a GitHub Raw mirror inside Iran).
 2. Add it as a **Subscription** in your client (**Import from Clipboard**).
 3. Enable auto-update every **1–2 hours** and run a **Real Delay** check before picking a node.
 
@@ -129,7 +129,7 @@ Run your own private instance with your own brand, Telegram channel, and domain 
 
 ```text
   ┌────────────── GitHub Actions (Free VM, Runs Hourly) ──────────────┐
-  │  16 TG channels + 19 feeds ─▶ Xray-core ─▶ Score/GeoIP ─▶ HMAC API │
+  │  19 TG channels + 7 feeds ─▶ Xray-core ─▶ Score/GeoIP ─▶ HMAC API  │
   └──────────────────────────────────┬────────────────────────────────┘
                                      │ POST /api/ingest & /api/publish
                       ┌──────────────▼───────────────┐

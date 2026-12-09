@@ -26,7 +26,7 @@
 
 <div dir="rtl">
 
-**NargolVPN** یک سامانهٔ کاملاً خودکار و رایگان است که هر ساعت کانفیگ‌های عمومی را از **۱۶ کانال تلگرام** و **۱۹ منبع گیت‌هاب** جمع‌آوری می‌کند، هر کدام را داخل یک **هستهٔ واقعی Xray** بالا می‌آورد و سرعت و اتصال واقعی آن‌ها را می‌سنجد، سرورهای خراب را حذف می‌کند و خروجی آماده را در لینک‌های اشتراک (Subscription)، گیت‌هاب و تلگرام منتشر می‌کند.
+**NargolVPN** یک سامانهٔ کاملاً خودکار و رایگان است که هر ساعت کانفیگ‌های عمومی را از **۱۹ کانال تلگرام** و **۷ منبع وب و گیت‌هاب** جمع‌آوری می‌کند، هر کدام را داخل یک **هستهٔ واقعی Xray** بالا می‌آورد و سرعت و اتصال واقعی آن‌ها را می‌سنجد، سرورهای خراب را حذف می‌کند و خروجی آماده را در لینک‌های اشتراک (Subscription)، گیت‌هاب و تلگرام منتشر می‌کند.
 
 > 📌 **دو کاربرد در یک مخزن:** اگر فقط دنبال **لینک ساب آماده** هستید از **بخش اول** استفاده کنید؛ اگر می‌خواهید **ربات و سرور ساب شخصی** خودتان را رایگان بالا بیاورید به **بخش دوم** بروید.
 
@@ -48,19 +48,19 @@
   <tbody>
     <tr>
       <td>🌍 <b>جهانی — کامل (پیشنهادی)</b><br>تا ۲۰۰ سرور سالم با بهترین ترکیب کشور و پروتکل</td>
-      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/global"><code>https://vpnbot.iamstarboy83.workers.dev/sub/global</code></a></td>
+      <td dir="ltr"><a href="https://v2ray.mjpax.qzz.io/sub/global"><code>https://v2ray.mjpax.qzz.io/sub/global</code></a></td>
     </tr>
     <tr>
       <td>✂️ <b>جهانی — بخش‌بندی ۵۰تایی</b><br>همان لیست بالا در ۴ بخش سبک‌تر برای گوشی‌های ضعیف‌تر (<span dir="ltr"><code>global1</code></span> تا <span dir="ltr"><code>global4</code></span>)</td>
-      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/global1"><code>https://vpnbot.iamstarboy83.workers.dev/sub/global1</code></a></td>
+      <td dir="ltr"><a href="https://v2ray.mjpax.qzz.io/sub/global1"><code>https://v2ray.mjpax.qzz.io/sub/global1</code></a></td>
     </tr>
     <tr>
       <td>🇮🇷 <b>مناسب داخل ایران</b><br>تا ۱۲۰ سرور با اولویت <span dir="ltr"><code>Reality / TLS / CDN</code></span> (بخش‌ها: <span dir="ltr"><code>ir1</code></span> تا <span dir="ltr"><code>ir3</code></span>)</td>
-      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/ir"><code>https://vpnbot.iamstarboy83.workers.dev/sub/ir</code></a></td>
+      <td dir="ltr"><a href="https://v2ray.mjpax.qzz.io/sub/ir"><code>https://v2ray.mjpax.qzz.io/sub/ir</code></a></td>
     </tr>
     <tr>
       <td>📦 <b>همهٔ سرورهای زنده</b><br>کل استخر سالم تا ۲۰۰ سرور بدون فیلتر اضافی (بخش‌ها: <span dir="ltr"><code>all1</code></span> تا <span dir="ltr"><code>all4</code></span>)</td>
-      <td dir="ltr"><a href="https://vpnbot.iamstarboy83.workers.dev/sub/all"><code>https://vpnbot.iamstarboy83.workers.dev/sub/all</code></a></td>
+      <td dir="ltr"><a href="https://v2ray.mjpax.qzz.io/sub/all"><code>https://v2ray.mjpax.qzz.io/sub/all</code></a></td>
     </tr>
   </tbody>
 </table>
@@ -74,9 +74,9 @@
 
 <a id="mirrors"></a>
 
-## 🪞 آینه‌های دسترسی از ایران (بدون دامنهٔ Workers)
+## 🪞 آینه‌های دسترسی از ایران (لینک‌های کمکی)
 
-اگر آدرس <span dir="ltr"><code>*.workers.dev</code></span> روی اینترنت شما کند یا مسدود است، از آینه‌های مستقیم گیت‌هاب یا CDN استفاده کنید:
+اگر دامنهٔ اصلی روی اینترنت شما کند یا مسدود است، از آینه‌های مستقیم گیت‌هاب یا CDN استفاده کنید:
 
 <table dir="rtl">
   <thead>
@@ -109,7 +109,7 @@
   </tbody>
 </table>
 
-مسیرهای کمکی: [وضعیت کل ساب‌ها (JSON)](https://vpnbot.iamstarboy83.workers.dev/api/info) · [برترین سرورها (JSON)](https://vpnbot.iamstarboy83.workers.dev/api/configs) · [سلامت سرویس](https://vpnbot.iamstarboy83.workers.dev/health) · [فهرست آینه‌ها در مخزن](subs/README.md)
+مسیرهای کمکی: [صفحهٔ اصلی ساب‌ها](https://v2ray.mjpax.qzz.io) · [وضعیت کل ساب‌ها (JSON)](https://v2ray.mjpax.qzz.io/api/info) · [برترین سرورها (JSON)](https://v2ray.mjpax.qzz.io/api/configs) · [سلامت سرویس](https://v2ray.mjpax.qzz.io/health) · [فهرست آینه‌ها در مخزن](subs/README.md)
 
 ---
 
@@ -203,7 +203,7 @@
   </tbody>
 </table>
 
-1. لینک <span dir="ltr"><code>/sub/global</code></span> یا آینهٔ گیت‌هاب <span dir="ltr"><code>subs/global.txt</code></span> (برای داخل ایران <span dir="ltr"><code>subs/ir.txt</code></span>) را کپی کنید.
+1. یکی از لینک‌های [`https://v2ray.mjpax.qzz.io/sub/global`](https://v2ray.mjpax.qzz.io/sub/global) یا آینهٔ گیت‌هاب <span dir="ltr"><code>subs/global.txt</code></span> (برای داخل ایران <span dir="ltr"><code>/sub/ir</code></span> یا <span dir="ltr"><code>subs/ir.txt</code></span>) را کپی کنید.
 2. در اپلیکیشن وارد بخش **Subscription / اشتراک** شوید و گزینهٔ **Import from Clipboard** را بزنید.
 3. بروزرسانی خودکار اشتراک را روی هر **۱ تا ۲ ساعت** بگذارید و قبل از انتخاب سرور، یک‌بار **Real Delay / تست تاخیر واقعی** بگیرید.
 
@@ -225,7 +225,7 @@
 
 ```text
   ┌────────────── GitHub Actions (Free VM, Runs Hourly) ──────────────┐
-  │  16 TG channels + 19 feeds ─▶ Xray-core ─▶ Score/GeoIP ─▶ HMAC API │
+  │  19 TG channels + 7 feeds ─▶ Xray-core ─▶ Score/GeoIP ─▶ HMAC API  │
   └──────────────────────────────────┬────────────────────────────────┘
                                      │ POST /api/ingest & /api/publish
                       ┌──────────────▼───────────────┐
