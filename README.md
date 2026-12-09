@@ -67,6 +67,7 @@
 git clone <repo> vpnbot && cd vpnbot
 python scripts/gen_secret.py --write      # کلید مشترک را بساز و ذخیره کن
 cd worker && npm install
+cp wrangler.example.toml wrangler.toml   # اطلاعات واقعی فقط همین‌جا می‌ماند (gitignored)
 npx wrangler login
 npx wrangler d1 create vpnbot             # id را در wrangler.toml بگذار
 npx wrangler d1 migrations apply vpnbot --remote

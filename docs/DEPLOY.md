@@ -82,6 +82,7 @@ python scripts/gen_secret.py
 ```bash
 cd worker
 npm install
+cp wrangler.example.toml wrangler.toml   # نسخهٔ واقعی در git ذخیره نمی‌شود
 npx wrangler login
 ```
 

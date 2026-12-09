@@ -1,6 +1,7 @@
 # secrets - never commit
 .dev.vars
 *.secret
+worker/wrangler.toml
 
 # build / runtime artifacts
 node_modules/
