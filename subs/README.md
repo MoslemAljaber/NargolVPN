@@ -1,6 +1,6 @@
 # Subscription mirrors
 
-Updated: 2026-12-17T04:46:38.000Z
+Updated: 2026-12-17T05:46:33.000Z
 
 - all (200 configs): https://v2ray.mjpax.qzz.io/sub/all
 - all1 (50 configs): https://v2ray.mjpax.qzz.io/sub/all1
