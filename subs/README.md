@@ -1,6 +1,6 @@
 # Subscription mirrors
 
-Updated: 2026-12-18T17:47:17.000Z
+Updated: 2026-12-18T18:47:00.000Z
 
 - all (200 configs): https://v2ray.mjpax.qzz.io/sub/all
 - all1 (50 configs): https://v2ray.mjpax.qzz.io/sub/all1
@@ -12,6 +12,6 @@ Updated: 2026-12-18T17:47:17.000Z
 - global2 (50 configs): https://v2ray.mjpax.qzz.io/sub/global2
 - global3 (50 configs): https://v2ray.mjpax.qzz.io/sub/global3
 - global4 (50 configs): https://v2ray.mjpax.qzz.io/sub/global4
-- ir (60 configs): https://v2ray.mjpax.qzz.io/sub/ir
+- ir (64 configs): https://v2ray.mjpax.qzz.io/sub/ir
 - ir1 (50 configs): https://v2ray.mjpax.qzz.io/sub/ir1
-- ir2 (10 configs): https://v2ray.mjpax.qzz.io/sub/ir2
+- ir2 (14 configs): https://v2ray.mjpax.qzz.io/sub/ir2
